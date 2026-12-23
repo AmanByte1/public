@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ByteFlow — Local AI assistant for your desktop</title>
+<meta name="description" content="ByteFlow by Aman Zakirsha Sai is a Python-powered desktop AI assistant with an Ollama local model and a phone-friendly interface. Explore its features, architecture and Windows quick start.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#101512">
+<link rel="canonical" href="https://amanbyte1.github.io/public/byteflow/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ByteFlow — Local AI assistant for your desktop">
+<meta property="og:description" content="A local-model desktop assistant you control from your phone. Learn how ByteFlow connects Python, Ollama and a browser interface.">
+<meta property="og:url" content="https://amanbyte1.github.io/public/byteflow/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="ByteFlow — Local AI assistant for your desktop">
+<meta name="twitter:description" content="A local-model desktop assistant with a phone-friendly interface. Explore the source and quick start.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Crect width='80' height='80' rx='18' fill='%23cef47e'/%3E%3Cpath d='M23 18h23l-9 23h20L32 63l6-22H20z' fill='%23101512'/%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"ByteFlow","url":"https://amanbyte1.github.io/public/byteflow/","applicationCategory":"DeveloperApplication","description":"A Python-powered desktop AI assistant using Ollama and a phone-friendly interface.","operatingSystem":"Windows (documented launcher)","author":{"@type":"Person","name":"Aman Zakirsha Sai","url":"https://github.com/AmanByte1"},"sameAs":"https://github.com/AmanByte1/ByteFlow"}</script>
+<style>
+:root{--bg:#101512;--panel:#18201b;--panel2:#1f2a22;--text:#eff4e9;--muted:#a9b8a8;--accent:#cef47e;--mint:#9be8c3;--line:#364439;--warning:#f6cb8d;--code:#0c110e;--radius:18px;--max:1180px}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;color:var(--text);background:var(--bg);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5}
+a{color:inherit;text-decoration:none}a:hover{color:var(--accent)}
+button{font:inherit;cursor:pointer}
+a:focus-visible,button:focus-visible{outline:3px solid var(--mint);outline-offset:5px}
+button:disabled{cursor:default}
+::selection{background:var(--accent);color:var(--bg)}
+.skip{position:fixed;left:10px;top:-100px;background:var(--accent);color:var(--bg);z-index:99;padding:10px 16px}.skip:focus{top:10px}
+.wrap{width:min(var(--max),calc(100% - 56px));margin-inline:auto}
+.section{padding-block:84px}
+.header{position:sticky;top:0;z-index:10;backdrop-filter:blur(12px);background:#101512ef;border-bottom:1px solid var(--line)}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{font-size:1.34rem;font-weight:800;letter-spacing:-.05em;display:flex;align-items:center;gap:10px;flex-shrink:0}
+.mark{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;flex-shrink:0;background:var(--accent);color:var(--bg)}
+.mark svg{width:23px;height:23px}
+.navlinks{display:flex;gap:27px;align-items:center;font-size:.91rem;font-weight:650;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;border:1px solid var(--line);border-radius:9px;padding:11px 20px;white-space:nowrap;font-weight:750;font-size:.92rem;transition:transform .16s ease,background .16s ease,color .16s ease}
+.btn:hover{transform:translateY(-2px);border-color:var(--accent)}
+.btn-primary{background:var(--accent);color:var(--bg);border-color:var(--accent)}.btn-primary:hover{background:#e2ffaf;color:#101512}
+.btn-secondary{color:var(--text);background:transparent}
+.btn-small{min-height:40px;padding:8px 14px;font-size:.85rem}
+.icon{width:19px;height:19px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+.kicker{display:flex;align-items:center;gap:9px;color:var(--accent);font:700 .74rem/1.3 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.12em;text-transform:uppercase}
+.dot{display:inline-block;background:var(--accent);width:8px;height:8px;border-radius:50%;box-shadow:0 0 10px var(--accent)}
+.hero{position:relative;isolation:isolate;overflow:hidden;padding:88px 0 74px;background:radial-gradient(ellipse at 85% 15%,#203526 0%,transparent 58%)}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(90deg,#7bb57a0b 1px,transparent 1px),linear-gradient(#7bb57a0b 1px,transparent 1px);background-size:46px 46px;mask-image:linear-gradient(100deg,transparent 3%,black 95%);z-index:-1}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:54px;align-items:center}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(3.3rem,6.2vw,5.65rem);line-height:.98;letter-spacing:-.08em;font-weight:785;margin-top:22px}
+h1 em{font-style:normal;color:var(--accent)}
+.hero-copy{font-size:1.12rem;color:var(--muted);max-width:500px;margin-top:25px;line-height:1.75}
+.actions{display:flex;gap:11px;flex-wrap:wrap;margin-top:29px}
+.micro{display:flex;gap:14px;align-items:center;flex-wrap:wrap;color:var(--muted);font:500 .77rem ui-monospace,SFMono-Regular,Consolas,monospace;margin-top:28px}
+.micro span{display:inline-flex;gap:6px;align-items:center}
+.micro span::before{content:"";width:6px;height:6px;border:1px solid var(--mint);border-radius:2px}
+.visual{border:1px solid #506251;background:#151e18;border-radius:20px;box-shadow:0 24px 90px #0008;overflow:hidden;min-width:0}
+.window-top{display:flex;justify-content:space-between;align-items:center;padding:12px 17px;background:#202b22;border-bottom:1px solid var(--line);font:500 .72rem ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--muted)}
+.lights{display:flex;gap:6px}.lights i{height:8px;width:8px;display:block;border-radius:50%;background:#5c6f5d}.lights i:first-child{background:#cf9879}.lights i:last-child{background:var(--accent)}
+.diagram{padding:28px 22px 22px;display:grid;grid-template-columns:1fr 22px 1.35fr;align-items:center;gap:8px}
+.phone{min-width:0;border:1px solid #718571;border-radius:24px;background:#101713;padding:14px 10px;box-shadow:0 12px 30px #0007}
+.phone-bar{display:flex;justify-content:space-between;align-items:center;padding:2px 8px 12px;color:#c9d8c7;font:600 .64rem ui-monospace,SFMono-Regular,Consolas,monospace}
+.phone .screen{min-height:230px;border-radius:13px;background:#1c2820;padding:14px 10px}
+.phone .screen h3{font-size:.97rem;letter-spacing:-.03em}
+.phone .screen p{font-size:.67rem;color:var(--muted);margin-top:5px}
+.chat{margin-top:15px;padding:10px;border:1px solid #455a47;border-radius:11px;color:#e3ecdf;font-size:.71rem;line-height:1.45;background:#263a29}
+.chat.response{background:#151e18;border-color:#425746;color:var(--mint)}
+.chat small{display:block;margin-bottom:6px;color:var(--muted);font:600 .55rem ui-monospace,SFMono-Regular,Consolas,monospace;text-transform:uppercase;letter-spacing:.04em}
+.phone-tabs{display:flex;gap:6px;justify-content:space-evenly;margin:12px 0 3px}
+.phone-tabs i{display:block;background:#526453;width:13px;height:3px;border-radius:8px}.phone-tabs i:first-child{background:var(--accent)}
+.signal{color:var(--accent);font-size:1.25rem;text-align:center}
+.stack{border:1px dashed #637f64;border-radius:13px;padding:13px;min-width:0}
+.stack-label{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:11px;color:var(--muted);font:600 .61rem ui-monospace,SFMono-Regular,Consolas,monospace;text-transform:uppercase;letter-spacing:.07em}
+.layer{display:flex;gap:9px;align-items:center;padding:12px 9px;background:#202f24;border:1px solid #415944;border-radius:8px;min-height:57px}
+.layer+.layer{margin-top:8px}
+.layer b{font-size:.76rem;display:block;line-height:1.2}
+.layer small{font-size:.61rem;color:var(--muted);line-height:1.35}
+.layercode{color:var(--accent);font:700 .88rem ui-monospace,SFMono-Regular,Consolas,monospace;background:#152118;width:30px;height:30px;display:grid;place-items:center;border-radius:7px;flex-shrink:0}
+.stack-foot{color:#b6c5b1;font-size:.67rem;text-align:center;margin-top:10px}
+.visual-caption{padding:15px 16px;border-top:1px solid var(--line);color:var(--muted);font-size:.72rem;display:flex;gap:9px;align-items:center}
+.visual-caption span{border:1px solid #647564;border-radius:4px;padding:2px 5px;white-space:nowrap;color:var(--mint);font:600 .64rem ui-monospace,SFMono-Regular,Consolas,monospace}
+.strip{border-block:1px solid var(--line);background:#141c17}
+.strip-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;padding-block:24px}
+.strip-item{padding:8px 20px;display:flex;gap:11px;align-items:flex-start}.strip-item+.strip-item{border-left:1px solid var(--line)}
+.strip-item b{font-size:.94rem;display:block}.strip-item p{font-size:.8rem;color:var(--muted);margin-top:2px}
+.strip-icon{display:grid;place-items:center;border:1px solid #54674e;background:#1e2b22;color:var(--accent);width:34px;height:34px;border-radius:8px;font-size:.9rem;font-family:ui-monospace,Consolas,monospace;flex-shrink:0}
+.section-heading{display:grid;grid-template-columns:1.2fr 1fr;gap:32px;align-items:end;margin-bottom:35px}
+h2{font-size:clamp(2rem,4vw,3.3rem);line-height:1.08;letter-spacing:-.055em;font-weight:760;margin-top:11px}
+.intro{color:var(--muted);font-size:1rem;line-height:1.7}
+.feature-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.feature{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:21px 18px;min-height:169px;transition:border .16s,transform .16s}
+.feature:hover{transform:translateY(-3px);border-color:#8fac75}
+.feature:last-child{grid-column:span 2;display:flex;flex-direction:column;justify-content:center}
+.feature-icon{width:40px;height:40px;display:grid;place-items:center;border-radius:10px;color:var(--accent);border:1px solid #3e5940;background:#203324;margin-bottom:19px}
+.feature-icon svg{width:21px;height:21px}
+.feature h3{font-size:1.06rem;letter-spacing:-.02em;font-weight:760}
+.feature p{font-size:.83rem;color:var(--muted);margin-top:7px;line-height:1.6}
+.arch{background:#131d16;border-top:1px solid var(--line)}
+.arch-grid{display:grid;grid-template-columns:.98fr 1.2fr;gap:36px;align-items:center}
+.arch-copy p{color:var(--muted);line-height:1.75;margin-top:19px}
+.arch-copy .btn{margin-top:24px}
+.arch-card{border:1px solid #405644;border-radius:18px;padding:24px;background:#18241c;min-width:0}
+.arch-flow{display:grid;grid-template-columns:1fr;gap:9px}
+.node{border:1px solid #465d49;border-radius:11px;padding:14px 16px;background:#202e23;display:flex;gap:13px;align-items:center}
+.node .order{font:600 .75rem ui-monospace,Consolas,monospace;color:var(--accent);padding-right:12px;border-right:1px solid #4a6950}
+.node b{display:block;font-size:.94rem}
+.node small{display:block;font-size:.76rem;color:var(--muted);margin-top:2px}
+.node.local{background:#263d28;border-color:#78946b}
+.down{color:var(--mint);text-align:center;height:16px;line-height:16px;font:600 .77rem ui-monospace,Consolas,monospace}
+.safety{margin-top:23px;background:#302a20;border:1px solid #82683f;border-radius:12px;padding:17px 19px;color:#f1debf;font-size:.86rem;line-height:1.6;display:flex;align-items:flex-start;gap:10px}
+.safety strong{color:var(--warning)}
+.safety svg{flex-shrink:0;width:18px;height:18px;color:var(--warning);margin-top:2px}
+.quick{display:grid;grid-template-columns:280px minmax(0,1fr);gap:25px;align-items:start}
+.steps{display:grid;gap:14px;position:relative}
+.step{padding:16px;border:1px solid var(--line);background:var(--panel);border-radius:11px;display:flex;gap:12px;align-items:flex-start}
+.step .number{color:var(--accent);font:700 .78rem ui-monospace,Consolas,monospace;flex-shrink:0;margin-top:2px}
+.step b{display:block;font-size:.91rem}
+.step p{color:var(--muted);font-size:.79rem;margin-top:3px}
+.step a{text-decoration:underline;text-underline-offset:3px;color:var(--mint)}
+.install{background:var(--panel);border:1px solid #405443;border-radius:16px;min-width:0;padding:24px}
+.install h3{font-size:1.15rem;letter-spacing:-.02em}
+.install>p{color:var(--muted);font-size:.9rem;margin-top:9px;margin-bottom:19px;line-height:1.65}
+.codeblock{background:var(--code);border:1px solid #344137;border-radius:10px;overflow:hidden;margin-block:12px}
+.codehead{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:39px;padding:4px 12px;border-bottom:1px solid #304235;font:600 .67rem ui-monospace,Consolas,monospace;color:var(--muted)}
+.copy{border:1px solid #405443;border-radius:7px;color:var(--text);background:#19231b;font-size:.7rem;padding:6px 10px;min-height:30px;min-width:57px}
+.copy:hover{background:#314632;border-color:var(--accent)}.copy.copied{color:var(--accent)}
+pre{margin:0;overflow-x:auto;padding:14px 15px;scrollbar-color:#465d49 var(--code)}
+pre code{font:500 .82rem/1.7 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#d9ecd3;tab-size:2}
+.install .note{font-size:.79rem;color:var(--muted);margin-top:10px;margin-bottom:13px}
+.install hr{border:0;border-top:1px solid var(--line);margin:24px 0}
+.tabs{display:flex;gap:7px;flex-wrap:wrap;margin-top:14px}
+.tabs button{padding:9px 14px;min-height:42px;border-radius:7px;border:1px solid #415644;color:var(--muted);background:transparent;font-size:.78rem;font-weight:700}
+.tabs button[aria-selected=true]{border-color:var(--accent);background:var(--accent);color:var(--bg)}
+.tabpanel{margin-top:14px}
+.tabpanel p{font-size:.86rem;color:var(--muted)}
+.tabpanel[hidden]{display:none}
+.nojs{color:var(--warning);font-size:.77rem;margin-top:13px}
+.faq{border-top:1px solid var(--line);background:#131b16}
+.faq-grid{display:grid;grid-template-columns:.75fr 1.25fr;gap:44px}
+.faq details{border-bottom:1px solid var(--line);padding-block:17px}
+.faq summary{cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-weight:675;font-size:.98rem;gap:15px}
+.faq summary::after{content:"+";font-size:1.3rem;color:var(--accent)}
+.faq details[open] summary::after{content:"−"}
+.faq summary::-webkit-details-marker{display:none}
+.faq details p{color:var(--muted);font-size:.88rem;margin-top:12px;line-height:1.7}
+.faq details code,.inline-code{color:var(--mint);font:600 .83em ui-monospace,Consolas,monospace;background:#26362a;padding:2px 5px;border-radius:4px;overflow-wrap:anywhere}
+.footer-cta{display:flex;justify-content:space-between;align-items:center;gap:24px;border:1px solid #68805e;background:#253826;padding:32px 35px;border-radius:15px}
+.footer-cta h2{margin-top:7px;font-size:clamp(1.8rem,3vw,2.5rem)}
+.footer-cta p{color:var(--muted);margin-top:10px;font-size:.92rem}
+.footer-cta .actions{margin-top:0;flex-shrink:0}
+footer{border-top:1px solid var(--line);padding:32px 0}
+.footer-row{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.footer-row p{color:var(--muted);font-size:.8rem}
+.footer-links{display:flex;gap:23px;flex-wrap:wrap;color:var(--muted);font-size:.82rem}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+@media(max-width:1000px){.hero-grid{gap:30px}.diagram{padding:20px 15px;grid-template-columns:1fr 18px 1.3fr;gap:5px}.layer{padding:8px 6px;gap:6px}.layercode{width:23px;height:23px}.feature-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.feature:last-child{grid-column:span 3}.footer-cta{align-items:flex-start}.footer-cta .actions{flex-direction:column}}
+@media(max-width:760px){html{scroll-padding-top:125px}.wrap{width:calc(100% - 36px)}.nav{height:auto;min-height:66px;display:grid;grid-template-columns:1fr auto;padding-block:12px;gap:11px}.navlinks{grid-column:span 2;justify-content:space-between;gap:12px;font-size:.78rem;border-top:1px solid var(--line);padding-top:10px}.nav>.btn{grid-row:1;grid-column:2}.hero{padding:55px 0 45px}.hero-grid,.section-heading,.arch-grid,.quick,.faq-grid{grid-template-columns:1fr;gap:23px}.hero-copy{font-size:1rem}.hero-grid{gap:36px}h1{font-size:clamp(3.2rem,12.5vw,4.6rem)}.section{padding-block:58px}.strip-grid{grid-template-columns:1fr;gap:0;padding-block:10px}.strip-item{padding:13px 0;align-items:center}.strip-item+.strip-item{border-left:0;border-top:1px solid var(--line)}.feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.feature:last-child{grid-column:span 2}.feature{padding:17px 13px;min-height:154px}.feature-icon{margin-bottom:14px}.quick{gap:16px}.steps{grid-template-columns:1fr 1fr;gap:8px}.step:last-child{grid-column:span 2}.install{padding:16px}.footer-cta{padding:24px;flex-direction:column}.footer-cta .actions{flex-direction:row;flex-shrink:1}.footer-row .brand{font-size:1.08rem}}
+@media(max-width:410px){.btn{padding:10px 14px}.hero .actions .btn{font-size:.82rem}.diagram{padding:14px 9px;grid-template-columns:1fr 12px 1.22fr;gap:4px}.stack{padding:8px}.phone{padding:10px 6px}.phone .screen{padding:10px 7px;min-height:208px}.chat{padding:8px}.layer{padding:7px 5px}.layercode{width:20px;height:20px;font-size:.72rem}.layer b{font-size:.69rem}.layer small{font-size:.55rem}.window-top{font-size:.65rem;padding:10px 11px}.visual-caption{align-items:flex-start}.feature h3{font-size:.96rem}.feature p{font-size:.78rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+</style>
+<noscript><style>.tabs{display:none}.tabpanel[hidden]{display:block}.tabpanel{border-top:1px solid #405443;padding-top:12px;margin-top:16px}.copy{display:none}</style></noscript>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="header">
+<nav class="wrap nav" aria-label="Main navigation">
+<a class="brand" href="#top" aria-label="ByteFlow home"><span class="mark" aria-hidden="true"><svg viewBox="0 0 30 30" fill="currentColor"><path d="M8 3h11l-4 10h9L11 27l3-13H7z"/></svg></span>ByteFlow<span style="color:var(--accent)">.</span></a>
+<div class="navlinks"><a href="#features">Features</a><a href="#architecture">Architecture</a><a href="#quick-start">Quick start</a><a href="#faq">FAQ</a></div>
+<a class="btn btn-secondary btn-small" href="https://github.com/AmanByte1/ByteFlow"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .8a11.2 11.2 0 0 0-3.54 21.82c.56.1.76-.24.76-.54v-2.09c-3.11.68-3.76-1.32-3.76-1.32-.51-1.29-1.24-1.63-1.24-1.63-1.01-.7.08-.69.08-.69 1.12.08 1.71 1.15 1.71 1.15 1 .17 1.77-.67 2.39-.94.1-.73.39-1.23.71-1.51-2.48-.28-5.1-1.24-5.1-5.54 0-1.22.44-2.22 1.15-3-.12-.29-.5-1.42.1-2.97 0 0 .94-.3 3.08 1.15a10.6 10.6 0 0 1 5.6 0c2.14-1.45 3.08-1.15 3.08-1.15.61 1.55.23 2.68.11 2.97.72.78 1.15 1.78 1.15 3 0 4.31-2.62 5.26-5.11 5.54.4.35.76 1.04.76 2.1v3.11c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 .8Z"/></svg> GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</header>
+<main id="main">
+<section id="top" class="hero">
+<div class="wrap hero-grid">
+<div><p class="kicker"><span class="dot"></span> Local AI · Python project</p>
+<h1>Your desktop.<br><em>Your AI.</em><br>In your hands.</h1>
+<p class="hero-copy">ByteFlow connects a locally running Ollama model to your laptop and puts a phone-friendly interface in your pocket. Ask questions, interact with tools, and explore AI workflows from one place.</p>
+<div class="actions"><a href="#quick-start" class="btn btn-primary">Get started <span aria-hidden="true">↓</span></a><a href="https://github.com/AmanByte1/ByteFlow" class="btn btn-secondary">Explore source <span aria-hidden="true">↗</span></a></div>
+<div class="micro"><span>Python 3.10+</span><span>Ollama</span><span>FastAPI</span></div>
+</div>
+<figure class="visual" style="margin:0" aria-label="Conceptual illustration of ByteFlow">
+<div class="window-top"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><span>byteflow / architecture</span><span>LOCAL</span></div>
+<div class="diagram" aria-hidden="true">
+<div class="phone">
+<div class="phone-bar"><span>BYTEFLOW</span><span>◉</span></div>
+<div class="screen"><h3>Companion</h3><p>Phone browser</p><div class="chat"><small>Example prompt</small>Summarize these notes.</div><div class="chat response"><small>Local model</small>Responses are generated on your laptop.</div></div>
+<div class="phone-tabs"><i></i><i></i><i></i><i></i></div>
+</div>
+<div class="signal">⇄</div>
+<div class="stack">
+<div class="stack-label"><span>Host computer</span><span>■</span></div>
+<div class="layer"><span class="layercode">UI</span><div><b>Phone frontend</b><small>:7860 · Web UI</small></div></div>
+<div class="layer"><span class="layercode">{ }</span><div><b>FastAPI core</b><small>:7861 · Agent API</small></div></div>
+<div class="layer"><span class="layercode">ƒ</span><div><b>Tools & memory</b><small>Python agent</small></div></div>
+<div class="layer"><span class="layercode">◉</span><div><b>Ollama</b><small>Installed local model</small></div></div>
+<p class="stack-foot">Local host processing</p>
+</div>
+</div>
+<figcaption class="visual-caption"><span>SCHEMATIC</span> Conceptual illustration, not a live demo or screenshot.</figcaption>
+</figure>
+</div>
+</section>
+<div class="strip"><div class="wrap strip-grid">
+<div class="strip-item"><div class="strip-icon" aria-hidden="true">01</div><div><b>Local model inference</b><p>Ollama runs on your computer.</p></div></div>
+<div class="strip-item"><div class="strip-icon" aria-hidden="true">02</div><div><b>Phone-friendly control</b><p>Open the frontend on a trusted network.</p></div></div>
+<div class="strip-item"><div class="strip-icon" aria-hidden="true">03</div><div><b>Built with Python</b><p>Explore the implementation on GitHub.</p></div></div>
+</div></div>
+<section class="section" id="features">
+<div class="wrap">
+<div class="section-heading"><div><p class="kicker">01 / Capabilities</p><h2>One interface.<br>Seven ways to work.</h2></div><p class="intro">The project's documented frontend includes seven tabs for interacting with your host computer. These are software features to explore in your own local installation.</p></div>
+<div class="feature-grid">
+<article class="feature"><div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 5h16v11H9l-5 4zM8 9h8M8 12h5"/></svg></div><h3>Chat</h3><p>Talk to ByteFlow in Auto, Chat, Code, or Search mode.</p></article>
+<article class="feature"><div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3m-4 0h8"/></svg></div><h3>Voice</h3><p>Speak to the companion and hear responses, using supported voice functionality.</p></article>
+<article class="feature"><div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 6h7l2 2h9v12H3z"/></svg></div><h3>Files</h3><p>Browse and read files available on the host computer.</p></article>
+<article class="feature"><div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m9 6-6 6 6 6m6-12 6 6-6 6m-2-14-2 16"/></svg></div><h3>Code</h3><p>Use the assistant to write, review and fix code; inspect before executing.</p></article>
+<article class="feature"><div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></svg></div><h3>Tasks</h3><p>Schedule shell commands for your computer. Only schedule commands you understand.</p></article>
+<article class="feature"><div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M8 3v5m8-5v5M5 8h14v3a7 7 0 0 1-7 7m0 0v3m-7-10a7 7 0 0 0 7 7"/></svg></div><h3>Plugins</h3><p>Browse and install plugins for additional capabilities; review third-party code.</p></article>
+<article class="feature"><div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="13" height="10" rx="1"/><rect x="14" y="9" width="7" height="12" rx="1"/><path d="M6 18h5"/></svg></div><h3>Devices</h3><p>View the devices connected to ByteFlow through its frontend.</p></article>
+</div>
+</div>
+</section>
+<section id="architecture" class="section arch"><div class="wrap">
+<div class="arch-grid">
+<div class="arch-copy"><p class="kicker">02 / How it fits together</p><h2>Local-model AI.<br>One host.</h2><p>The laptop handles the Python agent, API server, registered tools and model inference. Your phone accesses the frontend in a browser. The documented desktop launchers use port 7860 for the frontend and 7861 for the core.</p><p>Ollama serves the installed model. Search or other network-connected tools may require internet access; local model inference does not mean that every feature is offline.</p><a href="https://github.com/AmanByte1/ByteFlow/blob/main/README.md" class="btn btn-secondary">Read the repository docs <span aria-hidden="true">↗</span></a></div>
+<div class="arch-card"><div class="arch-flow">
+<div class="node"><span class="order">01</span><div><b>Phone browser</b><small>Input and results displayed on a trusted local network.</small></div></div><div class="down">↓ ↑</div>
+<div class="node"><span class="order">02</span><div><b>Python frontend</b><small>Port 7860 · forwards to the core API.</small></div></div><div class="down">↓ ↑</div>
+<div class="node"><span class="order">03</span><div><b>ByteFlow core · FastAPI</b><small>Port 7861 · requests, agent tools and memory.</small></div></div><div class="down">↓ ↑</div>
+<div class="node local"><span class="order">04</span><div><b>Ollama local inference</b><small>Uses a previously installed model on the host.</small></div></div>
+</div></div>
+</div>
+<aside class="safety"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m12 3 10 18H2zM12 9v5m0 3v1"/></svg><span><strong>Important — keep access local.</strong> ByteFlow includes file and shell-related capabilities. Use only on a trusted private network with the owner's explicit consent. Do not expose its service ports to the public internet; this project is not presented as an authenticated, hardened remote-access service. Review generated commands and installations before allowing them to run.</span></aside>
+</div></section>
+<section class="section" id="quick-start"><div class="wrap">
+<div class="section-heading"><div><p class="kicker">03 / Quick start</p><h2>From repo to<br>running companion.</h2></div><p class="intro">A walkthrough based on the project's documented Windows quick start. Choose a launcher or run the frontend and core manually. Installation needs a host computer with Python and Ollama.</p></div>
+<div class="quick">
+<div class="steps">
+<div class="step"><span class="number">01</span><div><b>Install dependencies</b><p><a href="https://python.org/downloads/">Python 3.10+</a> and <a href="https://ollama.com/">Ollama</a>. Install Git to clone the repo.</p></div></div>
+<div class="step"><span class="number">02</span><div><b>Get the project</b><p>Clone the GitHub repository and enter its directory.</p></div></div>
+<div class="step"><span class="number">03</span><div><b>Run the launcher</b><p>Use the documented Windows PowerShell or batch option.</p></div></div>
+<div class="step"><span class="number">04</span><div><b>Connect your phone</b><p>Use the URL or QR code shown on the host terminal, on the same trusted Wi-Fi network.</p></div></div>
+</div>
+<div class="install">
+<h3>Prepare the host</h3><p>Download an Ollama model and clone ByteFlow's source. Run these from your host terminal; choose a model that fits your hardware.</p>
+<div class="codeblock"><div class="codehead">TERMINAL <button type="button" class="copy" data-copy="prepare" aria-label="Copy preparation commands">Copy</button></div><pre><code id="prepare">git clone https://github.com/AmanByte1/ByteFlow.git
+cd ByteFlow
+ollama pull llama3</code></pre></div>
+<p class="note">Ollama model downloads require internet access. You can use another installed model instead of llama3.</p>
+<hr>
+<h3>Start ByteFlow</h3>
+<div class="tabs" role="tablist" aria-label="Choose launch method">
+<button type="button" id="tab-ps" role="tab" aria-controls="panel-ps" aria-selected="true" tabindex="0">PowerShell</button>
+<button type="button" id="tab-bat" role="tab" aria-controls="panel-bat" aria-selected="false" tabindex="-1">Batch file</button>
+<button type="button" id="tab-manual" role="tab" aria-controls="panel-manual" aria-selected="false" tabindex="-1">Manual setup</button>
+</div>
+<div id="panel-ps" class="tabpanel" role="tabpanel" tabindex="0" aria-labelledby="tab-ps">
+<p>Recommended Windows PowerShell launcher. Run from the cloned repository directory.</p>
+<div class="codeblock"><div class="codehead">POWERSHELL <button type="button" class="copy" data-copy="ps-code" aria-label="Copy PowerShell command">Copy</button></div><pre><code id="ps-code">.\START.ps1</code></pre></div>
+</div>
+<div id="panel-bat" class="tabpanel" role="tabpanel" tabindex="0" aria-labelledby="tab-bat" hidden>
+<p>Alternative Windows command prompt launcher.</p>
+<div class="codeblock"><div class="codehead">CMD <button type="button" class="copy" data-copy="bat-code" aria-label="Copy batch command">Copy</button></div><pre><code id="bat-code">START.bat</code></pre></div>
+</div>
+<div id="panel-manual" class="tabpanel" role="tabpanel" tabindex="0" aria-labelledby="tab-manual" hidden>
+<p>Install the dependencies listed in the README, then start the core and frontend in separate terminals from the repository root. Confirm Ollama is running first.</p>
+<div class="codeblock"><div class="codehead">INSTALL <button type="button" class="copy" data-copy="deps" aria-label="Copy dependency command">Copy</button></div><pre><code id="deps">pip install fastapi "uvicorn[standard]" httpx pydantic qrcode psutil pyperclip</code></pre></div>
+<div class="codeblock"><div class="codehead">TERMINAL 1 <button type="button" class="copy" data-copy="core" aria-label="Copy core command">Copy</button></div><pre><code id="core">python -m byteflow.api_server --model llama3</code></pre></div>
+<div class="codeblock"><div class="codehead">TERMINAL 2 <button type="button" class="copy" data-copy="frontend" aria-label="Copy frontend command">Copy</button></div><pre><code id="frontend">python -m byteflow_frontend</code></pre></div>
+</div>
+<noscript><p class="nojs">JavaScript is off. All launch methods are displayed; copy commands manually.</p></noscript>
+<p class="note">After the host starts, use the displayed URL or QR code. Keep the network private. This static website does not connect to your machine or execute commands.</p>
+<a class="btn btn-secondary btn-small" href="https://github.com/AmanByte1/ByteFlow/blob/main/README.md">Full README <span aria-hidden="true">↗</span></a>
+</div>
+</div>
+</div></section>
+<section class="section faq" id="faq"><div class="wrap faq-grid">
+<div><p class="kicker">04 / Help</p><h2>Common questions.</h2><p class="intro" style="margin-top:15px">Start with a local setup, explore the code, and troubleshoot the common issues described in the project documentation.</p></div>
+<div>
+<details><summary>Does it require an internet connection?</summary><p>Local Ollama model inference can work without sending prompts to a hosted model once the model and dependencies are installed. Downloads, search and other network-connected tools can still need the internet.</p></details>
+<details><summary>Can I use another model?</summary><p>Yes. Replace the model name in <code>python -m byteflow.api_server --model llama3</code> with an installed model. Check your model list with <code>ollama list</code> and choose one suitable for your hardware.</p></details>
+<details><summary>My phone cannot connect. What should I check?</summary><p>Use the address printed in the terminal and verify the phone and host are on the same trusted private network. Confirm the frontend is running. Do not forward the service ports or expose them on the public internet.</p></details>
+<details><summary>What if Ollama is unavailable?</summary><p>For model-not-found errors, the README suggests <code>ollama pull llama3</code>. For connection refused, verify Ollama is running or run <code>ollama serve</code>. If the core is offline, verify <code>python -m byteflow.api_server</code> is running.</p></details>
+<details><summary>Is this website an online ByteFlow demo?</summary><p>No. This is a project website with an architecture illustration and setup guide. ByteFlow's model and agent run on your own host. Review the source before running or exposing anything.</p></details>
+</div>
+</div></section>
+<section class="section"><div class="wrap footer-cta"><div><p class="kicker">Built by Aman Zakirsha Sai</p><h2>Explore the source.</h2><p>See the implementation, read the documentation and follow ByteFlow's development on GitHub.</p></div><div class="actions"><a class="btn btn-primary" href="https://github.com/AmanByte1/ByteFlow">Visit GitHub <span aria-hidden="true">↗</span></a><a class="btn btn-secondary" href="#quick-start">Quick start</a></div></div></section>
+</main>
+<footer><div class="wrap footer-row"><a class="brand" href="#top"><span class="mark" aria-hidden="true"><svg viewBox="0 0 30 30" fill="currentColor"><path d="M8 3h11l-4 10h9L11 27l3-13H7z"/></svg></span>ByteFlow.</a><p>An independent developer project by Aman Zakirsha Sai.</p><div class="footer-links"><a href="https://github.com/AmanByte1/ByteFlow">Source</a><a href="https://amanbyte1.github.io/public/portfolio/">Portfolio</a><a href="#top">Back to top ↑</a></div></div></footer>
+<div id="copy-status" role="status" aria-live="polite" class="sr-only"></div>
+<script>
+(()=> {
+  const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+  function select(tab, focus=false) {
+    tabs.forEach(t => {
+      const active=t===tab;
+      t.setAttribute('aria-selected',String(active)); t.tabIndex=active?0:-1;
+      const panel=document.getElementById(t.getAttribute('aria-controls'));
+      panel.hidden=!active;
+    });
+    if(focus) tab.focus();
+  }
+  tabs.forEach((tab,i)=>{
+    tab.addEventListener('click',()=>select(tab));
+    tab.addEventListener('keydown',e=>{
+      let target;
+      if(e.key==='ArrowRight') target=tabs[(i+1)%tabs.length];
+      if(e.key==='ArrowLeft') target=tabs[(i+tabs.length-1)%tabs.length];
+      if(e.key==='Home') target=tabs[0];
+      if(e.key==='End') target=tabs[tabs.length-1];
+      if(target){ e.preventDefault(); select(target,true); }
+    });
+  });
+  const status=document.getElementById('copy-status');
+  async function copyText(value) {
+    try { if(navigator.clipboard && window.isSecureContext){ await navigator.clipboard.writeText(value); return true; } }
+    catch {}
+    const textarea=document.createElement('textarea');
+    textarea.value=value; textarea.setAttribute('readonly',''); textarea.style.cssText='position:fixed;top:0;left:-9999px';
+    document.body.appendChild(textarea); textarea.select();
+    let copied=false; try { copied=document.execCommand('copy'); } catch {}
+    textarea.remove(); return copied;
+  }
+  const resetTimers=new WeakMap();
+  document.querySelectorAll('.copy').forEach(btn=>btn.addEventListener('click',async()=>{
+    const code=document.getElementById(btn.dataset.copy);
+    const result=await copyText(code.textContent);
+    status.textContent=result?'Command copied to clipboard.':'Could not copy automatically. Select and copy the command manually.';
+    btn.textContent=result?'Copied!':'Select text';
+    btn.classList.toggle('copied',result);
+    clearTimeout(resetTimers.get(btn));
+    resetTimers.set(btn,setTimeout(()=>{btn.textContent='Copy';btn.classList.remove('copied');},2200));
+    btn.focus();
+  }));
+})();
+</script>
+</body>
+</html>
