@@ -1,0 +1,1 @@
+Third-party components: Three.js 0.188.0 (MIT), React and React DOM 18 (MIT), MediaPipe Pose 0.5.1675469404 by Google (Apache License 2.0). See included license texts. Game assets and runtime are supplied as the public browser deployment. Editable project source is maintained privately.
