@@ -1,0 +1,18 @@
+SHADOW RIFT – REVIEW FIGHTER ASSETS
+Source: https://github.com/clintcan/3d-fighter
+Primary assets license: https://github.com/clintcan/3d-fighter/blob/main/LICENSE-ASSETS.md
+Primary asset credits: https://github.com/clintcan/3d-fighter/blob/main/assets/CREDITS.md
+Required credit: 3D Fighter assets by Clint Christopher Canada, CC BY 4.0
+https://creativecommons.org/licenses/by/4.0/
+Underlying Quaternius Universal Base Characters and hair: CC0 (see source credits).
+Source files: assets/characters/outfits/{brutus,jin}_body.res and {brutus,jin}_outfit.res;
+assets/characters/base/Superhero_Male_FullBody.gltf and body texture, original hair meshes.
+Changes: extracted actual original ArrayMesh geometry, restored skin bindings to original humanoid
+skeleton, approximated outfit material colors, attached licensed original hair geometry, exported GLB.
+Jin garment skeleton extended with source's exact spring_tails metadata (14 additional bones).
+Brutus: 65 joints, 32,228 indexed triangles, 16,418,892 bytes.
+Jin v2: 79 joints, 39,630 indexed triangles, 16,883,436 bytes.
+Verified all joint indices within skin ranges and both models reimported and rendered in Blender.
+Standard glTF right-handed Y-up, T-pose. No source audio, game executable or animation imported.
+No gameplay/device/animation validation yet. Rendered colors are review approximations.
+Shadow Rift preview adaptation: source Jin and Brutus models further recolored (teal/charcoal and maroon/charcoal), texture sizes reduced, and named joint retargeting added by the Shadow Rift preview team. Original geometry, joint indices and credits retained.

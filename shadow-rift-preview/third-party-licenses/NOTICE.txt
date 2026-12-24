@@ -1,0 +1,6 @@
+Shadow Rift third-party notices
+React 18.3.1, React DOM 18.3.1, scheduler 0.23.2: Copyright (c) Facebook, Inc. and its affiliates; MIT licenses enclosed.
+Three.js 0.188.0: Copyright 2010-2026 Three.js Authors; MIT license enclosed.
+MediaPipe Pose 0.5.1675469404: original distribution from Google MediaPipe; licensed Apache-2.0. Bundled unmodified MediaPipe and Closure Library assets preserve original notices. Full Apache License 2.0 included.
+Shadow Rift original project MIT license enclosed.
+Character models are original game assets created for this project. No audio/music assets distributed.
