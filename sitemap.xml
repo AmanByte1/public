@@ -1,6 +1,27 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://amanbyte1.github.io/public/portfolio/</loc></url>
-  <url><loc>https://amanbyte1.github.io/public/byteflow/</loc></url>
-  <url><loc>https://amanbyte1.github.io/public/sprout/</loc></url>
+  <url>
+    <loc>https://amanbyte1.github.io/public/projects.html</loc>
+  </url>
+  <url>
+    <loc>https://amanbyte1.github.io/public/portfolio/</loc>
+  </url>
+  <url>
+    <loc>https://amanbyte1.github.io/public/byteflow/</loc>
+  </url>
+  <url>
+    <loc>https://amanbyte1.github.io/public/sprout/</loc>
+  </url>
+  <url>
+    <loc>https://amanbyte1.github.io/public/sprout/habit-challenge.html</loc>
+  </url>
+  <url>
+    <loc>https://amanbyte1.github.io/public/sprout/motivational-quotes.html</loc>
+  </url>
+  <url>
+    <loc>https://amanbyte1.github.io/public/shadow-rift-preview/</loc>
+  </url>
+  <url>
+    <loc>https://amanbyte1.github.io/public/friends-christmas/</loc>
+  </url>
 </urlset>
